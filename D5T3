@@ -1,0 +1,49 @@
+/* Create database and switch to it
+CREATE DATABASE IF NOT EXISTS college_db;
+USE college_db;
+
+Create students table
+CREATE TABLE IF NOT EXISTS students (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    department VARCHAR(50),
+    age INT,
+    city VARCHAR(50)
+);
+
+Insert sample student records
+INSERT INTO students (id, name, department, age, city) VALUES
+(101, 'Aarav', 'CSE', 20, 'Bangalore'),
+(102, 'Bhavna', 'ECE', 22, 'Hyderabad'),
+(103, 'Ananya', 'IT', 21, 'Bangalore'),
+(104, 'Karthik', 'MECH', 23, 'Chennai'),
+(105, 'Naveen', 'CSE', 20, 'Anantapur'),
+(106, 'Akash', 'AI&DS', 21, 'Bangalore'); */
+
+-- Switch to database
+USE college_db;
+
+-- 21. Find students older than average age
+SELECT * FROM students 
+WHERE age > (SELECT AVG(age) FROM students);
+
+-- 22. Find oldest student using a subquery
+SELECT * FROM students 
+WHERE age = (SELECT MAX(age) FROM students);
+
+-- 23. Find department with most students
+SELECT department, COUNT(*) AS student_count 
+FROM students 
+GROUP BY department 
+ORDER BY student_count DESC 
+LIMIT 1;
+
+-- 24. Find students not from Hyderabad or Bangalore
+SELECT * FROM students 
+WHERE city NOT IN ('Hyderabad', 'Bangalore');
+
+-- 25. Show department-wise student count (highest first)
+SELECT department, COUNT(*) AS student_count 
+FROM students 
+GROUP BY department 
+ORDER BY student_count DESC;
