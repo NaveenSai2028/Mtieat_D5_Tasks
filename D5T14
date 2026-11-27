@@ -1,0 +1,23 @@
+-- 1. Add a new column named email to the students table
+ALTER TABLE students ADD email VARCHAR(100);
+
+-- 2. Add a column named phone_number
+ALTER TABLE students ADD phone_number VARCHAR(15);
+
+-- 3. Modify the size of the student name column
+ALTER TABLE students MODIFY student_name VARCHAR(100);
+
+-- 4. Change the datatype of the marks column
+ALTER TABLE students CHANGE marks marks FLOAT;
+
+-- 5. Rename the column city to student_city
+ALTER TABLE students RENAME COLUMN city TO student_city;
+
+-- 6. Remove the phone number column
+ALTER TABLE students DROP COLUMN phone_number;
+
+-- 7. Rename the students table to college_students
+ALTER TABLE students RENAME TO college_students;
+
+-- 8. Rename it back to students
+ALTER TABLE college_students RENAME TO students;
