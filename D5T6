@@ -1,0 +1,27 @@
+-- 1. Insert one student record using all columns
+INSERT INTO students (student_id, student_name, age, gender, department, city, marks, admission_date)
+VALUES (1, 'Naveen Sai', 20, 'Male', 'AI&DS', 'Palamaner', 85.50, '2024-08-15');
+
+-- 2. Insert five student records using a single INSERT statement (covering different departments and cities)
+INSERT INTO students (student_id, student_name, age, gender, department, city, marks, admission_date)
+VALUES 
+(2, 'Likhith', 20, 'Male', 'AI&DS', 'Chittoor', 88.00, '2024-08-16'),
+(3, 'Bindu', 20, 'Female', 'CSE', 'Tirupati', 91.25, '2024-08-16'),
+(4, 'Saniya', 19, 'Female', 'ECE', 'Anantapur', 79.50, '2024-08-18'),
+(5, 'Manoj', 21, 'Male', 'EEE', 'Vijayawada', 82.00, '2024-08-19'),
+(6, 'Vruthi', 20, 'Female', 'IT', 'Visakhapatnam', 94.00, '2024-08-20');
+
+-- 3. Insert a record by specifying only selected columns
+INSERT INTO students (student_id, student_name, department, city)
+VALUES (7, 'Karthik', 'MECH', 'Kurnool');
+
+-- 4 & 5. Insert additional records to reach at least 10 student records across different departments and cities
+INSERT INTO students (student_id, student_name, age, gender, department, city, marks, admission_date)
+VALUES 
+(8, 'Ananya', 19, 'Female', 'CSE', 'Guntur', 89.75, '2024-08-21'),
+(9, 'Rahul', 21, 'Male', 'CIVIL', 'Nellore', 76.40, '2024-08-22'),
+(10, 'Priya', 20, 'Female', 'AI&DS', 'Madanapalle', 92.10, '2024-08-23');
+
+-- 6. Verify the inserted records
+SELECT * FROM students;
+```[cite: 23]
