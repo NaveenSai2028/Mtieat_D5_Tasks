@@ -1,0 +1,26 @@
+-- 1. Create the students table with appropriate SQL data types
+CREATE TABLE students (
+    student_id INT,
+    student_name VARCHAR(50),
+    age INT,
+    gender VARCHAR(10),
+    department VARCHAR(50),
+    city VARCHAR(50),
+    marks DECIMAL(5, 2),
+    admission_date DATE
+);
+
+-- 2. Display the table structure
+DESC students;
+
+-- 3. Display all tables in the database
+SHOW TABLES;
+
+-- 4. Create another table named teachers
+CREATE TABLE teachers (
+    teacher_id INT,
+    teacher_name VARCHAR(50),
+    subject VARCHAR(50),
+    salary DECIMAL(10, 2),
+    department VARCHAR(50)
+);
