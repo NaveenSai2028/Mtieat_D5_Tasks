@@ -1,0 +1,20 @@
+-- 1. Delete the student whose ID is 110
+DELETE FROM students WHERE student_id = 110;
+
+-- 2. Delete all students from the CIVIL department
+DELETE FROM students WHERE department = 'CIVIL';
+
+-- 3. Delete students whose marks are below 40
+DELETE FROM students WHERE marks < 40;
+
+-- 4. Delete students from Pune
+DELETE FROM students WHERE city = 'Pune';
+
+-- 5. Delete students whose age is greater than 22
+DELETE FROM students WHERE age > 22;
+
+-- 6. Display all records after deletion
+SELECT * FROM students;
+
+-- 7. Delete all records from the table without deleting the table structure
+DELETE FROM students;
