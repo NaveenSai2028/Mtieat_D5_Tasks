@@ -1,0 +1,41 @@
+-- 1. Display departments having more than two students
+SELECT department, COUNT(*) AS student_count 
+FROM students 
+GROUP BY department 
+HAVING COUNT(*) > 2;
+
+-- 2. Display departments whose average marks are greater than 80
+SELECT department, AVG(marks) AS average_marks 
+FROM students 
+GROUP BY department 
+HAVING AVG(marks) > 80;
+
+-- 3. Display cities having more than one student
+SELECT city, COUNT(*) AS student_count 
+FROM students 
+GROUP BY city 
+HAVING COUNT(*) > 1;
+
+-- 4. Display departments whose maximum marks are greater than 90
+SELECT department, MAX(marks) AS max_marks 
+FROM students 
+GROUP BY department 
+HAVING MAX(marks) > 90;
+
+-- 5. Display departments whose total marks exceed 200
+SELECT department, SUM(marks) AS total_marks 
+FROM students 
+GROUP BY department 
+HAVING SUM(marks) > 200;
+
+-- 6. Display genders having an average mark greater than 80
+SELECT gender, AVG(marks) AS average_marks 
+FROM students 
+GROUP BY gender 
+HAVING AVG(marks) > 80;
+
+-- 7. Display departments having at least three students and an average mark greater than 75
+SELECT department, COUNT(*) AS student_count, AVG(marks) AS average_marks 
+FROM students 
+GROUP BY department 
+HAVING COUNT(*) >= 3 AND AVG(marks) > 75;
