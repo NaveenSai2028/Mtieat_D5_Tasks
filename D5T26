@@ -1,0 +1,41 @@
+-- 1. Create a table named customers
+CREATE TABLE customers (
+    customer_id INT PRIMARY KEY,
+    customer_name VARCHAR(50),
+    age INT,
+    city VARCHAR(50),
+    registration_date DATE
+);
+
+-- 2. Insert at least 10 customer records
+INSERT INTO customers (customer_id, customer_name, age, city, registration_date)
+VALUES 
+(1, 'Ananya', 24, 'Bangalore', '2025-01-12'),
+(2, 'Arjun', 28, 'Mysore', '2025-02-05'),
+(3, 'Saniya', 22, 'Chennai', '2025-02-18'),
+(4, 'Manoj', 31, 'Mumbai', '2025-03-01'),
+(5, 'Bindu', 26, 'Madurai', '2025-03-14'),
+(6, 'Likhith', 25, 'Hyderabad', '2025-04-02'),
+(7, 'Aarav', 29, 'Bangalore', '2025-04-19'),
+(8, 'Priya', 21, 'Chennai', '2025-05-07'),
+(9, 'Kiran', 34, 'Mangalore', '2025-05-22'),
+(10, 'Sneha', 27, 'Mysore', '2025-06-10');
+
+-- 3. Display customers whose names start with A
+SELECT * FROM customers WHERE customer_name LIKE 'A%';
+
+-- 4. Display customers whose names end with a
+SELECT * FROM customers WHERE customer_name LIKE '%a';
+
+-- 5. Display customers whose names contain an
+SELECT * FROM customers WHERE customer_name LIKE '%an%';
+
+-- 6. Display customers from Bangalore, Mysore, or Chennai using IN
+SELECT * FROM customers WHERE city IN ('Bangalore', 'Mysore', 'Chennai');
+
+-- 7. Display customers whose age is between 20 and 30
+SELECT * FROM customers WHERE age BETWEEN 20 AND 30;
+
+-- 8. Display customers whose city starts with M
+SELECT * FROM customers WHERE city LIKE 'M%';
+```[cite: 21]
