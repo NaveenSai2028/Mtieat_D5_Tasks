@@ -1,0 +1,20 @@
+-- 1. Display all students with their department names
+SELECT s.student_name, d.department_name
+FROM students s
+LEFT JOIN departments d ON s.department_id = d.department_id;
+
+-- 2. Display students even if their department information is missing
+SELECT s.*, d.department_name
+FROM students s
+LEFT JOIN departments d ON s.department_id = d.department_id;
+
+-- 3. Identify students who do not have a matching department record
+SELECT s.*
+FROM students s
+LEFT JOIN departments d ON s.department_id = d.department_id
+WHERE d.department_id IS NULL;
+
+-- 4. Display student ID, name, department name, and HOD name
+SELECT s.student_id, s.student_name, d.department_name, d.hod_name
+FROM students s
+LEFT JOIN departments d ON s.department_id = d.department_id;
