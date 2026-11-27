@@ -1,0 +1,51 @@
+-- Create database and switch to it
+CREATE DATABASE IF NOT EXISTS college_db;
+USE college_db;
+
+-- Create students table
+CREATE TABLE IF NOT EXISTS students (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    department VARCHAR(50),
+    age INT,
+    city VARCHAR(50)
+);
+
+-- Insert sample student records
+INSERT INTO students (id, name, department, age, city) VALUES
+(101, 'Aarav', 'CSE', 20, 'Bangalore'),
+(102, 'Sai', 'ECE', 22, 'Hyderabad'),
+(103, 'Ananya', 'IT', 21, 'Bangalore'),
+(104, 'Karthik', 'MECH', 23, 'Chennai'),
+(105, 'Naveen', 'CSE', 20, 'Anantapur'),
+(106, 'Akash', 'AI&DS', 21, 'Bangalore');
+
+-- 1. Show all students
+SELECT * FROM students;
+
+-- 2. Show only names and departments
+SELECT name, department FROM students;
+
+-- 3. Get student with ID 105
+SELECT * FROM students WHERE id = 105;
+
+-- 4. Get students older than 21
+SELECT * FROM students WHERE age > 21;
+
+-- 5. Get CSE students
+SELECT * FROM students WHERE department = 'CSE';
+
+-- 6. Get students from Bangalore
+SELECT * FROM students WHERE city = 'Bangalore';
+
+-- 7. Get students aged 20 to 22
+SELECT * FROM students WHERE age BETWEEN 20 AND 22;
+
+-- 8. Get students in CSE, ECE, or IT
+SELECT * FROM students WHERE department IN ('CSE', 'ECE', 'IT');
+
+-- 9. Get students whose name starts with A
+SELECT * FROM students WHERE name LIKE 'A%';
+
+-- 10. Sort students by age (youngest first)
+SELECT * FROM students ORDER BY age ASC;
