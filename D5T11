@@ -1,0 +1,23 @@
+-- 1. Change Rahul's marks to 90
+UPDATE students SET marks = 90 WHERE student_name = 'Rahul';
+
+-- 2. Change Sneha's city to Bangalore
+UPDATE students SET city = 'Bangalore' WHERE student_name = 'Sneha';
+
+-- 3. Increase marks by 5 for all CSE students
+UPDATE students SET marks = marks + 5 WHERE department = 'CSE';
+
+-- 4. Change the department of student ID 105 to CSE
+UPDATE students SET department = 'CSE' WHERE student_id = 105;
+
+-- 5. Update the age of all students from 20 to 21
+UPDATE students SET age = 21 WHERE age = 20;
+
+-- 6. Change the city of all students from Mysore to Bangalore
+UPDATE students SET city = 'Bangalore' WHERE city = 'Mysore';
+
+-- 7. Increase marks by 10 for students scoring below 70
+UPDATE students SET marks = marks + 10 WHERE marks < 70;
+
+-- 8. Update the department of a student using their student ID
+UPDATE students SET department = 'AI&DS' WHERE student_id = 101;
