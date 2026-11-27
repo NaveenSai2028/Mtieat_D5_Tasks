@@ -1,0 +1,41 @@
+-- 1. Create a database named company_management
+CREATE DATABASE company_management;
+USE company_management;
+
+-- 2–9. Create a table named employees with the specified columns
+CREATE TABLE employees (
+    employee_id INT PRIMARY KEY,
+    employee_name VARCHAR(50),
+    age INT,
+    gender VARCHAR(10),
+    department VARCHAR(50),
+    salary DECIMAL(10, 2),
+    city VARCHAR(50)
+);
+
+-- 10. Insert at least 10 employee records
+INSERT INTO employees (employee_id, employee_name, age, gender, department, salary, city)
+VALUES 
+(101, 'Naveen Sai', 24, 'Male', 'IT', 75000.00, 'Bangalore'),
+(102, 'Likhith', 25, 'Male', 'IT', 68000.00, 'Hyderabad'),
+(103, 'Bindu', 23, 'Female', 'HR', 52000.00, 'Chennai'),
+(104, 'Saniya', 26, 'Female', 'Finance', 64000.00, 'Bangalore'),
+(105, 'Manoj', 28, 'Male', 'Marketing', 58000.00, 'Pune'),
+(106, 'Vruthi', 24, 'Female', 'IT', 72000.00, 'Hyderabad'),
+(107, 'Karthik', 29, 'Male', 'Operations', 61000.00, 'Mumbai'),
+(108, 'Ananya', 22, 'Female', 'HR', 48000.00, 'Chennai'),
+(109, 'Rahul', 27, 'Male', 'Finance', 66000.00, 'Delhi'),
+(110, 'Priya', 25, 'Female', 'IT', 70000.00, 'Bangalore');
+
+-- 11. Display all employee records
+SELECT * FROM employees;
+
+-- 12. Display only employee names and salaries
+SELECT employee_name, salary FROM employees;
+
+-- 13. Display unique department names
+SELECT DISTINCT department FROM employees;
+
+-- 14. Display employees working in the IT department
+SELECT * FROM employees WHERE department = 'IT';
+```[cite: 21]
