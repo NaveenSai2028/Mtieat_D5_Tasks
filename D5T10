@@ -1,0 +1,30 @@
+-- 1. Display students in ascending order of their names
+SELECT * FROM students ORDER BY student_name ASC;
+
+-- 2. Display students in descending order of their marks
+SELECT * FROM students ORDER BY marks DESC;
+
+-- 3. Display students in ascending order of their ages
+SELECT * FROM students ORDER BY age ASC;
+
+-- 4. Display students based on department in alphabetical order
+SELECT * FROM students ORDER BY department ASC;
+
+-- 5. Display the top three students based on marks
+SELECT * FROM students ORDER BY marks DESC LIMIT 3;
+
+-- 6. Display the student with the lowest marks
+SELECT * FROM students ORDER BY marks ASC LIMIT 1;
+
+-- 7. Display the first five student records
+SELECT * FROM students LIMIT 5;
+
+-- 8. Display the top five students based on marks
+SELECT * FROM students ORDER BY marks DESC LIMIT 5;
+
+-- 9. Display the first three students from CSE based on marks
+SELECT * FROM students WHERE department = 'CSE' ORDER BY marks DESC LIMIT 3;
+
+-- 10. Display students ordered by department and then marks in descending order
+SELECT * FROM students ORDER BY department ASC, marks DESC;
+```[cite: 20]
