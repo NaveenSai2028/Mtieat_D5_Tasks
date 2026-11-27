@@ -1,0 +1,30 @@
+-- 1. Display students from the CSE department
+SELECT * FROM students WHERE department = 'CSE';
+
+-- 2. Display students whose marks are greater than 80
+SELECT * FROM students WHERE marks > 80;
+
+-- 3. Display students whose age is equal to 20
+SELECT * FROM students WHERE age = 20;
+
+-- 4. Display students whose marks are less than or equal to 75
+SELECT * FROM students WHERE marks <= 75;
+
+-- 5. Display students who are not from CSE
+SELECT * FROM students WHERE department != 'CSE';
+
+-- 6. Display students whose marks are between 70 and 90 using comparison operators
+SELECT * FROM students WHERE marks >= 70 AND marks <= 90;
+
+-- 7. Display students from CSE with marks greater than 80
+SELECT * FROM students WHERE department = 'CSE' AND marks > 80;
+
+-- 8. Display students from Bangalore or Mysore
+SELECT * FROM students WHERE city = 'Bangalore' OR city = 'Mysore';
+
+-- 9. Display students who are not from Hyderabad
+SELECT * FROM students WHERE NOT city = 'Hyderabad';
+
+-- 10. Display female students whose marks are greater than 85
+SELECT * FROM students WHERE gender = 'Female' AND marks > 85;
+```[cite: 24]
