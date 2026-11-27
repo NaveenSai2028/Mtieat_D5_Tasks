@@ -1,0 +1,56 @@
+-- Prerequisite: Create parent departments table so FOREIGN KEY can reference it
+CREATE TABLE departments (
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(50)
+);
+
+INSERT INTO departments (department_id, department_name)
+VALUES (10, 'IT'), (20, 'HR'), (30, 'Finance');
+
+-- 1. Create the employees table using appropriate constraints
+CREATE TABLE employees (
+    employee_id INT PRIMARY KEY,
+    employee_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    age INT CHECK (age >= 18),
+    salary DECIMAL(10, 2) DEFAULT 15000,
+    department_id INT,
+    FOREIGN KEY (department_id) REFERENCES departments(department_id)
+);
+
+-- 2. Insert valid employee records
+INSERT INTO employees (employee_id, employee_name, email, age, salary, department_id)
+VALUES 
+(101, 'Naveen Sai', 'naveen@company.com', 22, 45000, 10),
+(102, 'Likhith', 'likhith@company.com', 24, 50000, 20);
+
+-- 3. Try inserting duplicate employee IDs (FAILS: PRIMARY KEY violation)
+INSERT INTO employees (employee_id, employee_name, email, age, salary, department_id)
+VALUES (101, 'Duplicate ID', 'dup_id@company.com', 25, 30000, 10);
+
+-- 4. Try inserting duplicate email addresses (FAILS: UNIQUE constraint violation)
+INSERT INTO employees (employee_id, employee_name, email, age, salary, department_id)
+VALUES (103, 'Bindu', 'naveen@company.com', 23, 40000, 30);
+
+-- 5. Try inserting NULL employee names (FAILS: NOT NULL constraint violation)
+INSERT INTO employees (employee_id, employee_name, email, age, salary, department_id)
+VALUES (104, NULL, 'nullname@company.com', 26, 35000, 10);
+
+-- 6. Try inserting employees younger than 18 (FAILS: CHECK constraint violation)
+INSERT INTO employees (employee_id, employee_name, email, age, salary, department_id)
+VALUES (105, 'Young Emp', 'young@company.com', 16, 20000, 20);
+
+-- 7. Insert a record without specifying salary and observe the default value (15000.00)
+INSERT INTO employees (employee_id, employee_name, email, age, department_id)
+VALUES (106, 'Saniya', 'saniya@company.com', 21, 30);
+
+-- Verify records and observe default salary for employee_id 106
+SELECT * FROM employees;
+
+/* 
+8. Operations that fail due to constraints:
+- Step 3 fails because employee_id 101 already exists (PRIMARY KEY constraint).
+- Step 4 fails because 'naveen@company.com' already exists (UNIQUE constraint).
+- Step 5 fails because employee_name cannot be NULL (NOT NULL constraint).
+- Step 6 fails because age 16 is less than 18 (CHECK constraint: age >= 18).
+*/
