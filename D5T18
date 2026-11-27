@@ -1,0 +1,76 @@
+-- Setup: Drop existing departments table if created in an earlier task
+DROP TABLE IF EXISTS departments;
+
+-- Create Departments table
+CREATE TABLE departments (
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(50),
+    hod_name VARCHAR(50)
+);
+
+-- Insert Departments records
+INSERT INTO departments (department_id, department_name, hod_name)
+VALUES 
+(1, 'CSE', 'Mr. Kumar'),
+(2, 'ECE', 'Mrs. Lakshmi'),
+(3, 'ISE', 'Mr. Raj'),
+(4, 'MECH', 'Mr. Anand'),
+(5, 'CIVIL', 'Mrs. Priya');
+
+-- Create Student Courses table
+CREATE TABLE student_courses (
+    course_id INT PRIMARY KEY,
+    student_id INT,
+    course_name VARCHAR(50),
+    fee DECIMAL(10, 2)
+);
+
+-- Insert Student Courses records
+INSERT INTO student_courses (course_id, student_id, course_name, fee)
+VALUES 
+(201, 101, 'Java', 5000),
+(202, 102, 'Python', 4500),
+(203, 103, 'Java', 5000),
+(204, 104, 'Web Development', 6000),
+(205, 106, 'Python', 4500),
+(206, 101, 'SQL', 3000);
+
+-- Add department_id to students table and assign matching department IDs
+ALTER TABLE students ADD department_id INT;
+
+UPDATE students SET department_id = 1 WHERE department = 'CSE';
+UPDATE students SET department_id = 2 WHERE department = 'ECE';
+UPDATE students SET department_id = 3 WHERE department = 'ISE';
+UPDATE students SET department_id = 4 WHERE department = 'MECH';
+UPDATE students SET department_id = 5 WHERE department = 'CIVIL';
+
+-- ==========================================
+-- INNER JOIN – Student and Department Details
+-- ==========================================
+
+-- 1. Display student names with their department names
+SELECT s.student_name, d.department_name
+FROM students s
+INNER JOIN departments d ON s.department_id = d.department_id;
+
+-- 2. Display student ID, student name, and HOD name
+SELECT s.student_id, s.student_name, d.hod_name
+FROM students s
+INNER JOIN departments d ON s.department_id = d.department_id;
+
+-- 3. Display all students belonging to the CSE department
+SELECT s.*, d.department_name
+FROM students s
+INNER JOIN departments d ON s.department_id = d.department_id
+WHERE d.department_name = 'CSE';
+
+-- 4. Display students and their respective department details
+SELECT s.student_id, s.student_name, s.age, s.marks, d.department_id, d.department_name, d.hod_name
+FROM students s
+INNER JOIN departments d ON s.department_id = d.department_id;
+
+-- 5. Display students whose department is ECE or ISE
+SELECT s.*, d.department_name
+FROM students s
+INNER JOIN departments d ON s.department_id = d.department_id
+WHERE d.department_name IN ('ECE', 'ISE');
