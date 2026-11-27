@@ -1,0 +1,21 @@
+-- 1. Create a database named college_management
+CREATE DATABASE college_management;
+
+-- 2. Display all available databases
+SHOW DATABASES;
+
+-- 3. Select the college_management database
+USE college_management;
+
+-- 4. Create another database named student_records
+CREATE DATABASE student_records;
+
+-- 5. Display all databases again
+SHOW DATABASES;
+
+-- 6. Delete the student_records database
+DROP DATABASE student_records;
+
+-- 7. Verify that the database has been deleted
+SHOW DATABASES;
+```[cite: 21]
