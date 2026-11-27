@@ -1,0 +1,45 @@
+--College db is:
+(101, 'Aarav', 'CSE', 20, 'Bangalore'),
+(102, 'Sai', 'ECE', 22, 'Hyderabad'),
+(103, 'Ananya', 'IT', 21, 'Bangalore'),
+(104, 'Karthik', 'MECH', 23, 'Chennai'),
+(105, 'Naveen', 'CSE', 20, 'Anantapur'),
+(106, 'Akash', 'AI&DS', 21, 'Bangalore');
+
+
+
+-- Switch to database
+USE college_db;
+
+-- 11. Show top 3 oldest students
+SELECT * FROM students ORDER BY age DESC LIMIT 3;
+
+-- 12. Count total number of students
+SELECT COUNT(*) AS total_students FROM students;
+
+-- 13. Calculate average student age
+SELECT AVG(age) AS average_age FROM students;
+
+-- 14. Get the youngest student
+SELECT * FROM students ORDER BY age ASC LIMIT 1;
+
+-- 15. Get the oldest student
+SELECT * FROM students ORDER BY age DESC LIMIT 1;
+
+-- 16. Count students in each department
+SELECT department, COUNT(*) AS student_count FROM students GROUP BY department;
+
+-- 17. Find average age per department
+SELECT department, AVG(age) AS avg_age FROM students GROUP BY department;
+
+-- 18. Show departments with more than 2 students
+SELECT department, COUNT(*) AS student_count 
+FROM students 
+GROUP BY department 
+HAVING COUNT(*) > 2;
+
+-- 19. Update city for student ID 107
+UPDATE students SET city = 'Hyderabad' WHERE id = 107;
+
+-- 20. Delete student with ID 110
+DELETE FROM students WHERE id = 110;
