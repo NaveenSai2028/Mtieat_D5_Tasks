@@ -1,0 +1,57 @@
+-- 1–7. Create a table named sales with the specified columns
+CREATE TABLE sales (
+    sale_id INT PRIMARY KEY,
+    product_name VARCHAR(50),
+    category VARCHAR(50),
+    quantity INT,
+    price DECIMAL(10, 2),
+    sale_date DATE
+);
+
+-- 8. Insert at least 15 sales records
+INSERT INTO sales (sale_id, product_name, category, quantity, price, sale_date)
+VALUES 
+(1, 'Laptop', 'Electronics', 2, 45000.00, '2026-11-01'),
+(2, 'Smartphone', 'Electronics', 3, 20000.00, '2026-11-02'),
+(3, 'Headphones', 'Electronics', 5, 2500.00, '2026-11-03'),
+(4, 'Office Chair', 'Furniture', 4, 8500.00, '2026-11-04'),
+(5, 'Study Desk', 'Furniture', 2, 12000.00, '2026-11-05'),
+(6, 'Bookshelf', 'Furniture', 3, 4500.00, '2026-11-06'),
+(7, 'Running Shoes', 'Footwear', 6, 3000.00, '2026-11-07'),
+(8, 'Formal Shoes', 'Footwear', 4, 3500.00, '2026-11-08'),
+(9, 'Casual Sneakers', 'Footwear', 5, 2200.00, '2026-11-09'),
+(10, 'Winter Jacket', 'Apparel', 3, 4000.00, '2026-11-10'),
+(11, 'Cotton Shirt', 'Apparel', 10, 1200.00, '2026-11-11'),
+(12, 'Denim Jeans', 'Apparel', 7, 2000.00, '2026-11-12'),
+(13, 'Smartwatch', 'Electronics', 4, 5000.00, '2026-11-13'),
+(14, 'Notebook Pack', 'Stationery', 20, 250.00, '2026-11-14'),
+(15, 'Fountain Pen Set', 'Stationery', 12, 800.00, '2026-11-15');
+
+-- 9. Display the total number of sales
+SELECT COUNT(*) AS total_sales FROM sales;
+
+-- 10. Calculate the total quantity sold
+SELECT SUM(quantity) AS total_quantity_sold FROM sales;
+
+-- 11. Calculate the average product price
+SELECT AVG(price) AS average_price FROM sales;
+
+-- 12. Find the highest and lowest product prices
+SELECT MAX(price) AS highest_price, MIN(price) AS lowest_price FROM sales;
+
+-- 13. Calculate total sales amount category-wise
+SELECT category, SUM(quantity * price) AS total_sales_amount
+FROM sales
+GROUP BY category;
+
+-- 14. Display the number of sales in each category
+SELECT category, COUNT(*) AS sales_count
+FROM sales
+GROUP BY category;
+
+-- 15. Display categories whose total sales amount is greater than ₹50,000 using HAVING
+SELECT category, SUM(quantity * price) AS total_sales_amount
+FROM sales
+GROUP BY category
+HAVING SUM(quantity * price) > 50000;
+```[cite: 21]
