@@ -1,0 +1,31 @@
+-- 1. Find students whose names start with the letter 'A'
+SELECT * FROM students WHERE student_name LIKE 'A%';
+
+-- 2. Find students whose names end with the letter 'a'
+SELECT * FROM students WHERE student_name LIKE '%a';
+
+-- 3. Find students whose names contain 'an'
+SELECT * FROM students WHERE student_name LIKE '%an%';
+
+-- 4. Find students whose names have exactly five characters
+SELECT * FROM students WHERE student_name LIKE '_____';
+
+-- 5. Display students belonging to CSE, ECE, and ISE
+SELECT * FROM students WHERE department IN ('CSE', 'ECE', 'ISE');
+
+-- 6. Display students from Bangalore, Chennai, and Hyderabad
+SELECT * FROM students WHERE city IN ('Bangalore', 'Chennai', 'Hyderabad');
+
+-- 7. Display students whose marks are between 70 and 90
+SELECT * FROM students WHERE marks BETWEEN 70 AND 90;
+
+-- 8. Display students whose ages are between 19 and 21
+SELECT * FROM students WHERE age BETWEEN 19 AND 21;
+
+-- 9. Display students whose names do not start with 'P'
+SELECT * FROM students WHERE student_name NOT LIKE 'P%';
+
+-- 10. Display students whose marks are not between 60 and 80
+SELECT * FROM students WHERE marks NOT BETWEEN 60 AND 80;
+```[cite: 19]
+  
